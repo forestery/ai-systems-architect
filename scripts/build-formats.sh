@@ -22,6 +22,7 @@ CHAPTERS=(
   "appendix_b.md"
   "appendix_c.md"
   "appendix_d.md"
+  "appendix_g.md"
   "appendix_e.md"
   "appendix_f.md"
   "about.md"
