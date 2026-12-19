@@ -48,6 +48,12 @@ jobs:
           mkdir -p book/downloads
           cp output/*.pdf output/*.epub book/downloads/ 2>/dev/null || true
 
+      # CJK search fixup MUST run after ALL mdbook builds (build-formats.sh re-runs
+      # `mdbook build`, which regenerates book/ and wipes injected bigram tokens).
+      # See scripts/fix-cjk-search.js and issue FORE-12 / PR #2 review.
+      - name: Apply CJK search bigram fixup
+        run: node scripts/fix-cjk-search.js book
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
